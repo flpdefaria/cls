@@ -225,6 +225,96 @@ body.cls-vcard-page {
   .cls-vcard__panel { border-radius: var(--radius-panel); }
 }
 
+/* ===== Animações ===== */
+@keyframes cls-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes cls-fade-down {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes cls-panel-in {
+  from { opacity: 0; transform: translateY(48px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes cls-rule-grow {
+  from { width: 0; }
+  to   { width: 40px; }
+}
+@keyframes cls-watermark-in {
+  from { opacity: 0; transform: scale(1.08) rotate(-2deg); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes cls-watermark-float {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(-6px, 8px); }
+}
+@keyframes cls-shine {
+  0%, 70% { transform: translateX(-120%) skewX(-20deg); }
+  100%    { transform: translateX(260%) skewX(-20deg); }
+}
+
+.cls-vcard__watermark {
+  animation:
+    cls-watermark-in 1.4s cubic-bezier(.2, .7, .2, 1) both,
+    cls-watermark-float 12s ease-in-out 1.4s infinite;
+}
+.cls-vcard__brand { animation: cls-fade-down .7s ease-out .1s both; }
+.cls-vcard__role  { animation: cls-fade-up .7s cubic-bezier(.2, .7, .2, 1) .25s both; }
+.cls-vcard__name  { animation: cls-fade-up .7s cubic-bezier(.2, .7, .2, 1) .35s both; }
+.cls-vcard__oab   { animation: cls-fade-up .7s cubic-bezier(.2, .7, .2, 1) .45s both; }
+.cls-vcard__rule  { animation: cls-rule-grow .6s ease-out .65s both; }
+
+.cls-vcard__panel { animation: cls-panel-in .8s cubic-bezier(.2, .7, .2, 1) .45s both; }
+.cls-vcard__panel-title { animation: cls-fade-up .6s ease-out .7s both; }
+.cls-vcard__list li { animation: cls-fade-up .6s cubic-bezier(.2, .7, .2, 1) both; }
+.cls-vcard__list li:nth-child(1) { animation-delay: .8s; }
+.cls-vcard__list li:nth-child(2) { animation-delay: .88s; }
+.cls-vcard__list li:nth-child(3) { animation-delay: .96s; }
+.cls-vcard__list li:nth-child(4) { animation-delay: 1.04s; }
+.cls-vcard__list li:nth-child(5) { animation-delay: 1.12s; }
+.cls-vcard__save { animation: cls-fade-up .6s cubic-bezier(.2, .7, .2, 1) 1.2s both; }
+
+/* Contatos: leve elevação, ícone em destaque e seta que avança */
+.cls-vcard__item {
+  transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.cls-vcard__icon { transition: transform .25s cubic-bezier(.2, .7, .2, 1), background-color .2s ease; }
+.cls-vcard__arrow { transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+.cls-vcard__item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(23, 52, 96, .10);
+}
+.cls-vcard__item:hover .cls-vcard__icon { transform: scale(1.08); background: var(--color-navy-800); }
+.cls-vcard__item:hover .cls-vcard__arrow { transform: translateX(4px); }
+.cls-vcard__item:active { transform: scale(.98); box-shadow: none; }
+
+/* Botão: brilho dourado periódico e resposta ao toque */
+.cls-vcard__save {
+  position: relative;
+  overflow: hidden;
+  transition: filter .15s ease, transform .2s ease, box-shadow .2s ease;
+}
+.cls-vcard__save::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+  animation: cls-shine 5s ease-in-out 2s infinite;
+  pointer-events: none;
+}
+.cls-vcard__save:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(171, 138, 65, .35); }
+.cls-vcard__save:active { transform: scale(.98); box-shadow: none; }
+
 @media (prefers-reduced-motion: reduce) {
-  .cls-vcard__item, .cls-vcard__save { transition: none; }
+  .cls-vcard__watermark, .cls-vcard__brand, .cls-vcard__role, .cls-vcard__name,
+  .cls-vcard__oab, .cls-vcard__rule, .cls-vcard__panel, .cls-vcard__panel-title,
+  .cls-vcard__list li, .cls-vcard__save, .cls-vcard__save::after { animation: none; }
+  .cls-vcard__save::after { display: none; }
+  .cls-vcard__item, .cls-vcard__save, .cls-vcard__icon, .cls-vcard__arrow { transition: none; }
+  .cls-vcard__item:hover, .cls-vcard__item:active,
+  .cls-vcard__save:hover, .cls-vcard__save:active { transform: none; }
 }
