@@ -1,0 +1,230 @@
+/* CLS · Cartão de visita virtual (baseado no Figma "CLS - Identidade Visual", nós 18:148 e 18:229) */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Lato:wght@400;700&display=swap');
+
+:root {
+  /* Tokens do CLS Design System v1.1.2 */
+  --color-white: #ffffff;
+  --color-navy-700: #173460;
+  --color-navy-800: #102443;
+  --color-gold-400: #bfa66f;
+  --color-gold-500: #ab8a41;
+  --color-gold-700: #78612e;
+  --color-neutral-50: #f5f6fa;
+  --color-neutral-100: #eceef4;
+
+  --color-bg-brand: var(--color-navy-700);
+  --color-bg-subtle: var(--color-neutral-50);
+  --color-bg-surface: var(--color-white);
+  --color-text-brand: var(--color-navy-700);
+  --color-text-on-brand: var(--color-white);
+  --color-text-accent: var(--color-gold-700);       /* dourado legível sobre fundo claro */
+  --color-text-accent-on-brand: var(--color-gold-400); /* dourado legível sobre navy */
+  --color-accent: var(--color-gold-500);
+  --color-text-slogan: #a9a9a9;                      /* cinza do slogan, conforme identidade visual */
+  --color-text-on-accent: #10264a;                   /* navy profundo do botão, conforme Figma */
+  --color-focus: var(--color-gold-500);
+
+  --font-heading: 'Cinzel', Georgia, serif;
+  --font-body: 'Lato', Arial, sans-serif;
+
+  --radius-highlight: 16px;
+  --radius-panel: 32px;
+  --radius-pill: 999px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body.cls-vcard-page {
+  min-height: 100vh;
+  background: var(--color-bg-brand);
+  font-family: var(--font-body);
+  color: var(--color-text-brand);
+  -webkit-font-smoothing: antialiased;
+}
+
+.cls-vcard {
+  position: relative;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--color-bg-brand);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Marca-d'água: símbolo grande saindo pelo canto superior direito */
+.cls-vcard__watermark {
+  position: absolute;
+  top: -96px;
+  left: 30.5%;
+  width: 108%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Topo navy */
+.cls-vcard__hero {
+  position: relative;
+  padding: 40px 40px 56px;
+}
+.cls-vcard__brand {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.cls-vcard__monogram { width: 48px; height: auto; display: block; }
+.cls-vcard__firm { text-align: right; padding-top: 4px; }
+.cls-vcard__firm-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--color-text-on-brand);
+}
+.cls-vcard__firm-tagline {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2em;
+  color: var(--color-text-slogan);
+}
+
+.cls-vcard__person { margin-top: 80px; }
+.cls-vcard__role {
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 16px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-text-accent-on-brand);
+}
+.cls-vcard__name {
+  margin-top: 8px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(24px, 7.4vw, 32px);
+  line-height: 1.18;
+  color: var(--color-text-on-brand);
+  max-width: 340px;
+}
+.cls-vcard__oab {
+  margin-top: 8px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.08em;
+  color: var(--color-text-accent-on-brand);
+}
+.cls-vcard__rule {
+  margin-top: 12px;
+  width: 40px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+}
+
+/* Painel branco de contatos */
+.cls-vcard__panel {
+  position: relative;
+  flex: 1;
+  background: var(--color-bg-surface);
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  padding: 32px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cls-vcard__panel-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 24px;
+  color: var(--color-text-brand);
+  margin: 0 4px 8px;
+}
+
+.cls-vcard__list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+.cls-vcard__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px 16px 12px 12px;
+  border-radius: var(--radius-highlight);
+  background: var(--color-bg-subtle);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color .15s ease;
+}
+.cls-vcard__item:hover { background: var(--color-neutral-100); }
+.cls-vcard__item:focus-visible,
+.cls-vcard__save:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.cls-vcard__icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-brand);
+  display: grid;
+  place-items: center;
+}
+.cls-vcard__icon img { width: 20px; height: 20px; display: block; }
+
+.cls-vcard__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cls-vcard__label {
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-accent);
+}
+.cls-vcard__value {
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--color-text-brand);
+  overflow-wrap: anywhere;
+}
+.cls-vcard__value--small { font-size: 14px; line-height: 18px; }
+
+.cls-vcard__arrow { flex: none; width: 16px; height: 16px; display: block; }
+
+.cls-vcard__save {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  border-radius: var(--radius-highlight);
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  transition: filter .15s ease;
+}
+.cls-vcard__save:hover { filter: brightness(1.06); }
+.cls-vcard__save img { width: 20px; height: 20px; display: block; }
+
+/* Telas largas: cartão centralizado sobre fundo navy */
+@media (min-width: 560px) {
+  body.cls-vcard-page { padding: 40px 0; background: var(--color-navy-800); }
+  .cls-vcard { min-height: 0; border-radius: 24px; box-shadow: 0 16px 48px rgba(10, 23, 43, .45); }
+  .cls-vcard__panel { border-radius: var(--radius-panel); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cls-vcard__item, .cls-vcard__save { transition: none; }
+}
