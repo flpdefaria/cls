@@ -1,6 +1,6 @@
 <script setup>
 import ClsIcon from './ClsIcon.vue'
-import { contato, whatsappUrl } from '../data/site.js'
+import { equipe } from '../data/site.js'
 </script>
 
 <template>
@@ -11,28 +11,27 @@ import { contato, whatsappUrl } from '../data/site.js'
         <h1 class="lp-hero__title">Orientação jurídica com seriedade, ética e atenção a cada caso.</h1>
         <p class="lp-hero__text">Atuamos de forma consultiva e contenciosa, oferecendo atendimento próximo e soluções jurídicas construídas a partir da realidade de cada cliente.</p>
         <div class="lp-hero__actions">
+          <a class="cls-btn cls-btn--accent cls-btn--lg" href="#contato">Agendar atendimento</a>
           <a class="lp-hero__link" href="#areas">Conheça nossas áreas <ClsIcon name="arrow-right" /></a>
         </div>
       </div>
-      <aside class="lp-hero__panel" aria-labelledby="hero-atendimento">
-        <p class="lp-overline">Atendimento</p>
-        <h2 id="hero-atendimento">Fale com o escritório</h2>
+      <aside class="lp-hero__team" aria-labelledby="hero-advogados">
+        <p id="hero-advogados" class="lp-overline">Nossos advogados</p>
         <ul>
-          <li>
-            <ClsIcon name="phone" />
-            <span><a :href="whatsappUrl()" target="_blank" rel="noopener">{{ contato.telefone }}</a><small>Telefone e WhatsApp</small></span>
-          </li>
-          <li>
-            <ClsIcon name="mail" />
-            <span><a :href="`mailto:${contato.email}`">{{ contato.email }}</a><small>E-mail</small></span>
-          </li>
-          <li>
-            <ClsIcon name="map-pin" />
-            <span>{{ contato.edificio }}<small>{{ contato.bairroCidade }}</small></span>
+          <li v-for="pessoa in equipe" :key="pessoa.nome" class="lp-hero__person">
+            <span
+              class="cls-avatar cls-avatar--xl"
+              :class="{ [`cls-avatar--${pessoa.avatar}`]: pessoa.avatar }"
+              aria-hidden="true"
+            >{{ pessoa.iniciais }}</span>
+            <div>
+              <p class="lp-hero__person-name">{{ pessoa.nome }}</p>
+              <p class="lp-hero__person-role">{{ pessoa.cargo }} · {{ pessoa.oab }}</p>
+              <a class="lp-hero__person-link" :href="pessoa.cartao" :aria-label="`Ver cartão virtual de ${pessoa.nome}`">Ver cartão virtual <ClsIcon name="arrow-right" /></a>
+            </div>
           </li>
         </ul>
-        <a class="cls-btn cls-btn--accent cls-btn--lg cls-btn--block" href="#contato">Agendar atendimento</a>
-        <p class="lp-hero__panel-note">Atuação em todo o Brasil</p>
+        <p class="lp-hero__team-note">Sediados em Vitória/ES, com atuação em todo o Brasil.</p>
       </aside>
     </div>
   </section>

@@ -37,8 +37,8 @@ export const areas = [
 ]
 
 export const equipe = [
-  { nome: 'Naiara Guimarães Campos Lirio', iniciais: 'NL', oab: 'OAB/ES 16.941', bio: 'Sócia da Campos Lirio & Souza Advogados Associados.', cartao: '/cartoes/naiara/', avatar: '' },
-  { nome: 'Arthur Moura de Souza', iniciais: 'AS', oab: 'OAB/ES 20.168', bio: 'Sócio da Campos Lirio & Souza Advogados Associados.', cartao: '/cartoes/arthur/', avatar: 'accent' },
+  { nome: 'Naiara Guimarães Campos Lirio', iniciais: 'NL', cargo: 'Advogada', oab: 'OAB/ES 16.941', bio: 'Sócia da Campos Lirio & Souza Advogados Associados.', cartao: '/cartoes/naiara/', avatar: '' },
+  { nome: 'Arthur Moura de Souza', iniciais: 'AS', cargo: 'Advogado', oab: 'OAB/ES 20.168', bio: 'Sócio da Campos Lirio & Souza Advogados Associados.', cartao: '/cartoes/arthur/', avatar: 'accent' },
 ]
 
 export const etapas = [
