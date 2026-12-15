@@ -1,0 +1,67 @@
+/* ===== Efeitos dos cards e entrada das seções ===== */
+:root {
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --card-glow: color-mix(in srgb, var(--color-gold-500) 12%, transparent);
+}
+
+/* Base comum: filete dourado no topo (::before) e luz sob o cursor (::after) */
+.lp-hero__person, .lp-areas__grid .cls-card, .lp-profile {
+  position: relative;
+  isolation: isolate;
+  transition: transform .3s var(--ease-out), box-shadow .3s ease, border-color .3s ease;
+}
+:is(.lp-hero__person, .lp-areas__grid .cls-card, .lp-profile)::before,
+:is(.lp-hero__person, .lp-areas__grid .cls-card, .lp-profile)::after {
+  content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; pointer-events: none;
+}
+:is(.lp-hero__person, .lp-areas__grid .cls-card, .lp-profile)::before {
+  background: linear-gradient(var(--color-bg-accent), var(--color-bg-accent)) 0 0 / 0 3px no-repeat;
+  transition: background-size .45s var(--ease-out);
+}
+:is(.lp-hero__person, .lp-areas__grid .cls-card, .lp-profile)::after {
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0), var(--card-glow), transparent 70%);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.lp-hero__person { --card-glow: color-mix(in srgb, var(--color-gold-400) 20%, transparent); }
+.lp-areas__grid .cls-card { box-shadow: var(--elevation-1); }
+.lp-profile { border-radius: var(--radius-lg); }
+
+.cls-avatar { transition: box-shadow .3s ease; }
+.lp-pillar .cls-icon { transition: transform .3s var(--ease-out); }
+.lp-step::before { transition: width .45s var(--ease-out); }
+.lp-about__photo img { transition: transform .8s var(--ease-out); }
+
+/* Teclado: mesmo destaque do mouse */
+:is(.lp-hero__person, .lp-profile):has(:focus-visible)::before { background-size: 100% 3px; }
+
+@media (hover: hover) {
+  :is(.lp-hero__person, .lp-areas__grid .cls-card, .lp-profile):hover { transform: translateY(-4px); }
+  :is(.lp-hero__person, .lp-areas__grid .cls-card, .lp-profile):hover::before { background-size: 100% 3px; }
+  :is(.lp-hero__person, .lp-areas__grid .cls-card, .lp-profile):hover::after { opacity: 1; }
+  :is(.lp-areas__grid .cls-card, .lp-profile):hover { box-shadow: var(--elevation-2); }
+  .lp-hero__person:hover { border-color: var(--color-gold-400); }
+  .lp-hero__person:hover .cls-avatar { box-shadow: 0 0 0 3px var(--color-navy-800), 0 0 0 5px var(--color-gold-400); }
+  .lp-profile:hover .cls-avatar { box-shadow: 0 0 0 3px var(--color-bg-surface), 0 0 0 5px var(--color-border-accent); }
+  .lp-pillar:hover .cls-icon { transform: translateY(-4px); }
+  .lp-step:hover::before { width: 100%; }
+  .lp-about__photo:hover img { transform: scale(1.04); }
+}
+
+/* Entrada: usa animation (e não transition) para não disputar com o hover */
+@keyframes lp-rise { from { opacity: 0; transform: translateY(24px); } }
+.is-waiting { opacity: 0; }
+.is-revealing { animation: lp-rise .7s var(--ease-out) var(--reveal-delay, 0ms) backwards; }
+.lp-hero__person { animation: lp-rise .7s var(--ease-out) .15s backwards; }
+.lp-hero__person + .lp-hero__person { animation-delay: .27s; }
+
+@media print { .is-waiting { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-hero__person, .is-revealing { animation: none; }
+  .lp-hero__person, .lp-areas__grid .cls-card, .lp-profile, .lp-pillar .cls-icon, .lp-about__photo img { transform: none !important; }
+  :is(.lp-hero__person, .lp-areas__grid .cls-card, .lp-profile),
+  :is(.lp-hero__person, .lp-areas__grid .cls-card, .lp-profile)::before,
+  :is(.lp-hero__person, .lp-areas__grid .cls-card, .lp-profile)::after,
+  .cls-avatar, .lp-step::before { transition: none; }
+}
