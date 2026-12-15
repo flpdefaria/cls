@@ -9,6 +9,9 @@ import StepsSection from './components/StepsSection.vue'
 import ContactSection from './components/ContactSection.vue'
 import AppFooter from './components/AppFooter.vue'
 import WhatsAppButton from './components/WhatsAppButton.vue'
+import { useCardEffects } from './composables/useCardEffects.js'
+
+useCardEffects()
 </script>
 
 <template>
